@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
+import { FeedbackCoach } from "./feedback-coach";
 import {
   average,
   commentLimit,
@@ -114,6 +115,12 @@ export function ReviewForm({ draft, onChange, onPreview, onCancel }: Props) {
           Add written feedback before continuing.
         </p>
       )}
+
+      <FeedbackCoach
+        draft={draft}
+        ready={!missing && !empty && !tooLong}
+        onApply={(text) => onChange({ ...draft, comment: text })}
+      />
 
       <div className="mt-6 flex justify-end gap-3">
         <button
