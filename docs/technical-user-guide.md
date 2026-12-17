@@ -6,7 +6,7 @@
 
 Crystal People Lite is a monthly performance check-in application for Crystal Group. Managers review employees, score three performance areas, write feedback, preview the submission, and publish it. Employees can read their own reviews and compare their scores over time.
 
-The demo uses fictional data only. Gemini feedback suggestions are currently disabled and can be enabled later by adding `GEMINI_API_KEY` and restoring the coach component.
+The demo uses fictional data only. Gemini feedback suggestions help managers improve draft feedback before they submit a review.
 
 ### 2. Technology stack
 
@@ -52,7 +52,7 @@ Useful checks: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm ru
 
 ### 6. Deployment
 
-The repository is hosted at `https://github.com/Shivam1tripathi/crystal-people-lite` and deployed on Vercel. Configure the same Supabase and demo variables in the Vercel project for Production, Preview and Development. Redeploy after changing variables. Keep `GEMINI_API_KEY` unset while the suggestion feature is disabled.
+The repository is hosted at `https://github.com/Shivam1tripathi/crystal-people-lite` and deployed on Vercel. Configure the Supabase, demo account, and `GEMINI_API_KEY` variables in the Vercel project for Production, Preview and Development. Redeploy after changing variables.
 
 ### 7. Manager user guide
 
@@ -86,7 +86,7 @@ The review dialog keeps its header and actions fixed while the form body scrolls
 - Employee 20 starts with no review history and the empty state is shown.
 - The month picker supports past months without allowing future submissions.
 - Sign-out and expired sessions are handled by the Supabase cookie-refresh proxy.
-- Gemini is not called when its key is absent or the coach is disabled.
+- Gemini suggestions are limited to the manager's draft ratings and feedback and never publish a review automatically.
 
 ### 10. Demo accounts
 
@@ -98,7 +98,7 @@ The login page includes optional demo shortcuts when the corresponding server-on
 - **No employees appear:** verify the migration and seed scripts ran successfully.
 - **Login loops:** clear site cookies, check Supabase Auth is enabled, and verify the profile's `auth_user_id`.
 - **Vercel build fails:** run `npm run build` locally, check Node 22, and inspect Vercel build logs.
-- **Gemini button is missing:** this is intentional until the API key and privacy review are complete.
+- **Gemini suggestion fails:** confirm `GEMINI_API_KEY` is configured on the server and review the provider response in the deployment logs.
 
 ### 12. Acceptance checklist
 

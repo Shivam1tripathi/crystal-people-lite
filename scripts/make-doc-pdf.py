@@ -28,7 +28,7 @@ def footer(canvas, doc):
     canvas.drawRightString(192*mm, 9*mm, f"Page {doc.page}")
     canvas.restoreState()
 
-story = [Spacer(1, 45*mm), Paragraph("Crystal People Lite", styles["CoverTitle"]), Paragraph("Technical Documentation & User Guide", styles["CoverSub"]), Spacer(1, 12*mm), Paragraph("Monthly performance check-ins for Crystal Group", styles["CoverSub"]), Spacer(1, 70*mm), Paragraph("Version 1.0  |  December 2026", styles["Smallx"]), PageBreak()]
+story = []
 
 md = (ROOT / "docs" / "technical-user-guide.md").read_text(encoding="utf-8")
 for line in md.splitlines():
